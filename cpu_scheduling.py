@@ -1,7 +1,7 @@
 import csv
 
-def load_processes():
-    with open("scheduling.csv", newline="") as csvfile:
+def load_data():
+    with open("data/scheduling.csv", newline="") as csvfile:
         reader = csv.reader(csvfile)
         processes = []
         next(reader)
@@ -15,7 +15,7 @@ def load_processes():
     return sorted(processes, key=lambda x: x["arrival_time"])
 
 def fcfs():
-    processes = load_processes()
+    processes = load_data()
     time = 0
     waiting_times = []
     processing_times = []
@@ -34,7 +34,7 @@ def fcfs():
     return avg_waiting_time, avg_processing_time
 
 def sjf():
-    processes = load_processes()
+    processes = load_data()
 
     time = 0
     counter = 0
